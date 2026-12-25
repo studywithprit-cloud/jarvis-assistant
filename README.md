@@ -1,25 +1,12 @@
-# Jarvis Command Prompt
+# Jarvis study assistant
 
-Ask a small text-based assistant for the current time, date or available commands.
+Plan a study block or count days to a deadline from the terminal. Uses Python 3.11 and the standard library. Commands stay on your machine.
 
-**Python · Standard library**
-
-## How it works
-
-The `answer` function interprets typed commands and accepts an optional time value for predictable responses.
-
-## Run locally
-
-Use Python 3.10 or newer. The typed interface runs directly from the command line.
-
-```powershell
+~~~sh
+python main.py in 25
+python main.py until 2030-06-15
 python main.py
-```
+python -m unittest -v
+~~~
 
-## What to check
-
-Enter `help`, then `hello`, `time` and `date`. Compare the answers with an unknown command.
-
-## Scope and limitations
-
-This version handles a fixed command vocabulary. It does not require a microphone or cloud credentials.
+Interactive commands include help, hello, time, date and quit. Finish times use local wall time and can cross midnight. The assistant prints a time without scheduling an alarm.
