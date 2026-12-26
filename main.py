@@ -7,6 +7,13 @@ import argparse
 def answer(command, now=None):
     command = " ".join(command.lower().split()).rstrip("?.!")
     now = datetime.now() if now is None else now
+    if command.startswith("days "):
+        try:
+            offset = int(command[5:])
+            target = now.date() + timedelta(days=offset)
+        except (ValueError, OverflowError):
+            return "Enter a whole number of days within the calendar range."
+        return f"{target.isoformat()} ({target:%A})."
     if command.startswith("until "):
         try:
             target = date.fromisoformat(command[6:])
@@ -27,7 +34,7 @@ def answer(command, now=None):
             return "Use in MINUTES with a whole number from 1 to 10080."
         return f"Local finish: {end:%Y-%m-%d %H:%M}."
     if command == "help":
-        return "Try hello, time, date, until YYYY-MM-DD, in MINUTES, or quit."
+        return "Try hello, time, date, days OFFSET, until YYYY-MM-DD, in MINUTES, or quit."
     if command in {"hello", "hi"}:
         return "Hello! Type help to see the available commands."
     if command in {"time", "what time is it", "date", "what is the date"}:

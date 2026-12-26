@@ -10,3 +10,7 @@ python -m unittest -v
 ~~~
 
 Interactive commands include help, hello, time, date and quit. Finish times use local wall time and can cross midnight. The assistant prints a time without scheduling an alarm.
+
+## Try the new behavior
+
+Use days 14 for a deadline two weeks ahead or days -7 for the same weekday last week. The calculation uses your local calendar.
